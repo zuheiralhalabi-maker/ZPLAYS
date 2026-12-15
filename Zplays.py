@@ -301,13 +301,13 @@ print("================================")
 if not os.path.exists("palm.jpg"):
     print("ضع صورة الخلفية باسم palm.jpg بجانب ملف Python")
 
-server = HTTPServer(("0.0.0.0", 8000), SimpleHTTPRequestHandler)
+port = int(os.environ.get("PORT", 8000))
+server = HTTPServer(("0.0.0.0", port), SimpleHTTPRequestHandler)
 
 print("Website is running!")
 print("Open: http://127.0.0.1:8000")
 
 try:
-    webbrowser.open("http://127.0.0.1:8000")
     server.serve_forever()
 except KeyboardInterrupt:
     print("Server stopped!")
